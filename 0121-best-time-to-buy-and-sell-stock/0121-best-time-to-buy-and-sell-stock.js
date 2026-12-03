@@ -8,14 +8,15 @@ var maxProfit = function(prices) {
 
     for(let i = 0; i<prices.length; i++){
 
-        let currentPrice = prices[i]
+        if(prices[i] < minprice){
+            minprice = prices[i]
+        }
 
-        minprice = Math.min(minprice,currentPrice)
+        let profit = prices[i] - minprice
 
-        let profit = currentPrice - minprice
-
-        maxprofit = Math.max(maxprofit,profit)
-        
+        if(profit > maxprofit){
+            maxprofit = profit
+        }
     }
     return maxprofit
 };
